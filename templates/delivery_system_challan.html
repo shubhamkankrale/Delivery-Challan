@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Challan System - Mahindra & Mahindra</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #c8102e;
+    --primary-dark: #a00d25;
+    --primary-light: #e61e3a;
+    --secondary: #1a1a1a;
+    --accent: #f7941d;
+    --bg-light: #f8f9fa;
+    --bg-white: #ffffff;
+    --text-dark: #212529;
+    --text-muted: #6c757d;
+    --border: #dee2e6;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+    min-height: 100vh;
+    padding: 0;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.top-bar {
+    background: var(--secondary);
+    color: white;
+    padding: 0.75rem 0;
+    box-shadow: var(--shadow);
+}
+
+.top-bar-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.company-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    background: var(--bg-white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.header p {
+    font-size: 1rem;
+    opacity: 0.95;
+    font-weight: 400;
+}
+
+.tabs {
+    display: flex;
+    background: var(--bg-light);
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabs::-webkit-scrollbar {
+    height: 4px;
+}
+
+.tabs::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+.tab {
+    flex: 1;
+    min-width: 150px;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    position: relative;
+    white-space: nowrap;
+}
+
+.tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.tab:hover {
+    background: rgba(200, 16, 46, 0.05);
+    color: var(--primary);
+}
+
+.tab.active {
+    background: var(--bg-white);
+    color: var(--primary);
+}
+
+.tab.active::after {
+    transform: scaleX(1);
+}
+
+.tab-content {
+    display: none;
+    padding: 2rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--primary);
+    display: inline-block;
+}
+
+.form-section {
+    background: var(--bg-white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+}
+
+.form-section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-section-title::before {
+    content: '';
+    width: 4px;
+    height: 1.25rem;
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.875rem;
+    letter-spacing: 0.2px;
+}
+
+.form-group label .required {
+    color: var(--danger);
+    margin-left: 2px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    transition: all 0.3s ease;
+    background: var(--bg-white);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+}
+
+.form-group input:disabled,
+.form-group input[readonly] {
+    background: var(--bg-light);
+    cursor: not-allowed;
+    color: var(--text-muted);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: inherit;
+    text-decoration: none;
+    justify-content: center;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(200, 16, 46, 0.3);
+}
+
+.btn-secondary {
+    background: var(--text-muted);
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: var(--success);
+    color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-warning {
+    background: var(--warning);
+    color: var(--text-dark);
+}
+
+.btn-warning:hover:not(:disabled) {
+    background: #e0a800;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #c82333;
+}
+
+.items-section {
+    background: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+}
+
+.items-section h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.items-wrapper {
+    min-width: 900px;
+    overflow-x: auto;
+}
+
+.items-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 0.7fr 0.7fr 1fr 1fr 0.7fr 1fr 60px;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0 0.5rem;
+    overflow-x: auto;
+}
+
+.item-header {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 0.7fr 0.7fr 1fr 1fr 0.7fr 1fr 60px;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    align-items: center;
+    padding: 1rem;
+    background: var(--bg-white);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+    overflow-x: auto;
+}
+
+.item-row:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+}
+
+.item-row input,
+.item-row select {
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.item-row input:focus,
+.item-row select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.1);
+}
+
+.item-row input:disabled {
+    background: var(--bg-light);
+    cursor: not-allowed;
+}
+
+.remove-item {
+    width: 36px;
+    height: 36px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.remove-item:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+.totals {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: var(--bg-white);
+    border-radius: 12px;
+    border: 2px solid var(--primary);
+}
+
+.totals h4 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9375rem;
+}
+
+.total-row:last-child {
+    border-bottom: none;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    border-top: 2px solid var(--primary);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary);
+}
+
+.total-label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.total-value {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.challan-card {
+    background: var(--bg-white);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.challan-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary);
+}
+
+.challan-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateX(4px);
+    border-color: var(--primary);
+}
+
+.challan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--bg-light);
+}
+
+.challan-no {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.challan-date {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.challan-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.detail-item {
+    font-size: 0.875rem;
+    color: var(--text-dark);
+}
+
+.detail-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.challan-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid var(--success);
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid var(--danger);
+}
+
+.consignee-form {
+    background: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state-text {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .items-header,
+    .item-row {
+        grid-template-columns: 1.8fr 0.9fr 0.6fr 0.6fr 0.9fr 0.9fr 0.6fr 0.9fr 60px;
+        font-size: 0.8125rem;
+    }
+    
+    .item-row input,
+    .item-row select {
+        font-size: 0.8125rem;
+        padding: 0.5rem 0.625rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        margin: 1rem;
+        border-radius: 12px;
+    }
+
+    .tab-content {
+        padding: 1.5rem;
+    }
+
+    .items-header {
+        display: none;
+    }
+
+    .item-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .item-row input,
+    .item-row select {
+        width: 100%;
+    }
+
+    .remove-item {
+        width: 100%;
+        height: 40px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .challan-details {
+        grid-template-columns: 1fr;
+    }
+
+    .challan-actions {
+        flex-direction: column;
+    }
+
+    .challan-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-bar-content {
+        padding: 0 1rem;
+    }
+
+    .header {
+        padding: 2rem 1.5rem;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .header p {
+        font-size: 0.875rem;
+    }
+
+    .tab {
+        padding: 1rem;
+        font-size: 0.875rem;
+        min-width: 120px;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+    }
+
+    .form-section {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 0.5rem;
+        border-radius: 8px;
+    }
+
+    .tab-content {
+        padding: 1rem;
+    }
+
+    .header {
+        padding: 1.5rem 1rem;
+    }
+
+    .totals {
+        padding: 1rem;
+    }
+
+    .total-row:last-child {
+        font-size: 1.125rem;
+    }
+}
+
+/* Loading state */
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile item labels */
+@media (max-width: 992px) {
+    .item-row input,
+    .item-row select {
+        position: relative;
+    }
+
+    .item-row input::before,
+    .item-row select::before {
+        content: attr(data-label);
+        position: absolute;
+        top: -1.5rem;
+        left: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="company-logo">
+                <div class="logo-icon">M&M</div>
+                <span>Mahindra & Mahindra Limited</span>
+            </div>
+            <div style="font-size: 0.875rem; opacity: 0.9;">Delivery Management System</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>📋 Delivery Challan System</h1>
+                <p>Create, manage, and track delivery challans efficiently</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('create')">Create Challan</button>
+            <button class="tab" onclick="switchTab('view')">View Challans</button>
+            <button class="tab" onclick="switchTab('consignee')">Manage Consignees</button>
+        </div>
+
+        <!-- Create Challan Tab -->
+        <div id="create-tab" class="tab-content active">
+            <div id="alert-container"></div>
+            
+            <form id="challan-form">
+                <input type="hidden" id="edit-challan-id" value="">
+                
+                <div class="form-section">
+                    <div class="form-section-title">Basic Information</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Delivery Challan No:</label>
+                            <input type="text" id="challan-no" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Challan: <span class="required">*</span></label>
+                            <input type="date" id="challan-date" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">Transport Details</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Transport Mode: <span class="required">*</span></label>
+                            <input type="text" id="transport-mode" placeholder="e.g., Road" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle Number: <span class="required">*</span></label>
+                            <input type="text" id="vehicle-number" placeholder="e.g., MH47BY1124" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Transport Name: <span class="required">*</span></label>
+                            <input type="text" id="transport-name" placeholder="e.g., SARTHAK LOGISTICS" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">Consignee Information</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Consignee/Receiver: <span class="required">*</span></label>
+                            <select id="consignee-select" required>
+                                <option value="">Select Consignee</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>GSTIN: <span class="required">*</span></label>
+                            <input type="text" id="gstin" placeholder="e.g., 27AAACM3025E1ZZ" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="items-section">
+                    <h3>📦 Items</h3>
+                    
+                    <div class="items-header">
+                        <div class="item-header">Description</div>
+                        <div class="item-header">HSN Code</div>
+                        <div class="item-header">UOM</div>
+                        <div class="item-header">Qty</div>
+                        <div class="item-header">Unit Price</div>
+                        <div class="item-header">Ass Value</div>
+                        <div class="item-header">Tax%</div>
+                        <div class="item-header">Tax Amt</div>
+                        <div class="item-header"></div>
+                    </div>
+
+                    <div id="items-container"></div>
+
+                    <button type="button" class="btn btn-secondary" onclick="addItem()" style="margin-top: 1rem;">
+                        ➕ Add Item
+                    </button>
+
+                    <div class="totals">
+                        <h4>Summary</h4>
+                        <div class="total-row">
+                            <span class="total-label">Total Quantity:</span>
+                            <span class="total-value" id="total-qty">0</span>
+                        </div>
+                        <div class="total-row">
+                            <span class="total-label">Total Assessable Value:</span>
+                            <span class="total-value" id="total-ass-value">₹ 0</span>
+                        </div>
+                        <div class="total-row">
+                            <span class="total-label">Total Tax Amount:</span>
+                            <span class="total-value" id="total-tax-amount">₹ 0</span>
+                        </div>
+                        <div class="total-row">
+                            <span class="total-label">Grand Total:</span>
+                            <span class="total-value" id="grand-total">₹ 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary" id="save-btn">
+                        💾 Save Challan
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                        🔄 Reset Form
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- View Challans Tab -->
+        <div id="view-tab" class="tab-content">
+            <h2 class="section-title">All Delivery Challans</h2>
+            <div id="challans-list" class="challan-list"></div>
+        </div>
+
+        <!-- Manage Consignees Tab -->
+        <div id="consignee-tab" class="tab-content">
+            <h2 class="section-title">Manage Consignees</h2>
+            
+            <div class="consignee-form">
+                <h3 style="margin-bottom: 1rem; font-size: 1.125rem; font-weight: 600;">Add New Consignee</h3>
+                <form id="consignee-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Consignee Name: <span class="required">*</span></label>
+                            <input type="text" id="new-consignee-name" placeholder="e.g., Mahindra & Mahindra Limited" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location: <span class="required">*</span></label>
+                            <input type="text" id="new-consignee-location" placeholder="e.g., KANDIVALI" required>
+                        </div>
+                        <div class="form-group">
+                            <label>GSTIN:</label>
+                            <input type="text" id="new-consignee-gstin" placeholder="e.g., 27AAACM3025E1ZZ">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">➕ Add Consignee</button>
+                </form>
+            </div>
+
+            <div id="consignees-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let commodities = [];
+        let consignees = [];
+        let itemCounter = 0;
+        let editMode = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadCommodities();
+            await loadConsignees();
+            await loadNextChallanNumber();
+            setTodayDate();
+            addItem();
+        });
+
+        // Switch tabs
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(`${tab}-tab`).classList.add('active');
+            
+            if (tab === 'view') {
+                loadChallans();
+            } else if (tab === 'consignee') {
+                loadConsigneesList();
+            } else if (tab === 'create') {
+                if (editMode) {
+                    resetForm();
+                }
+            }
+        }
+
+        // Load commodities from API
+        async function loadCommodities() {
+            try {
+                const response = await fetch(`${API_URL}/api/commodities`);
+                commodities = await response.json();
+            } catch (error) {
+                showAlert('Error loading commodities: ' + error.message, 'error');
+            }
+        }
+
+        // Load consignees from API
+        async function loadConsignees() {
+            try {
+                const response = await fetch(`${API_URL}/api/consignees`);
+                consignees = await response.json();
+                updateConsigneeDropdown();
+            } catch (error) {
+                showAlert('Error loading consignees: ' + error.message, 'error');
+            }
+        }
+
+        // Update consignee dropdown
+        function updateConsigneeDropdown() {
+            const select = document.getElementById('consignee-select');
+            select.innerHTML = '<option value="">Select Consignee</option>';
+            consignees.forEach(consignee => {
+                const option = document.createElement('option');
+                option.value = JSON.stringify(consignee);
+                option.textContent = `${consignee.name} - ${consignee.location}`;
+                select.appendChild(option);
+            });
+        }
+
+        // Handle consignee selection
+        document.getElementById('consignee-select').addEventListener('change', function() {
+            if (this.value) {
+                const consigneeData = JSON.parse(this.value);
+                document.getElementById('gstin').value = consigneeData.gstin || '';
+            }
+        });
+
+        // Load next challan number
+        async function loadNextChallanNumber() {
+            try {
+                const response = await fetch(`${API_URL}/api/next-challan-number`);
+                const data = await response.json();
+                document.getElementById('challan-no').value = data.challan_no;
+            } catch (error) {
+                showAlert('Error loading challan number: ' + error.message, 'error');
+            }
+        }
+
+        // Set today's date
+        function setTodayDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('challan-date').value = today;
+        }
+
+        // Add item row
+        function addItem() {
+            itemCounter++;
+            const container = document.getElementById('items-container');
+            const itemRow = document.createElement('div');
+            itemRow.className = 'item-row';
+            itemRow.id = `item-${itemCounter}`;
+            
+            itemRow.innerHTML = `
+                <select class="commodity-select" onchange="selectCommodity(${itemCounter})" required>
+                    <option value="">Select Item</option>
+                    ${commodities.map(c => `<option value="${c.srno}">${c.Commidity}</option>`).join('')}
+                </select>
+                <input type="text" class="hsn-code" readonly placeholder="HSN Code">
+                <input type="text" class="uom" readonly placeholder="UOM">
+                <input type="number" class="quantity" min="1" oninput="calculateItem(${itemCounter})" placeholder="Qty" required>
+                <input type="text" class="unit-price" readonly placeholder="Price">
+                <input type="text" class="ass-value" readonly placeholder="Value">
+                <input type="text" class="tax-percentage" readonly placeholder="Tax%">
+                <input type="text" class="tax-amount" readonly placeholder="Tax Amt">
+                <button type="button" class="remove-item" onclick="removeItem(${itemCounter})">×</button>
+            `;
+            
+            container.appendChild(itemRow);
+        }
+
+        // Select commodity
+        function selectCommodity(itemId) {
+            const row = document.getElementById(`item-${itemId}`);
+            const select = row.querySelector('.commodity-select');
+            const selectedId = select.value;
+            
+            if (selectedId) {
+                const commodity = commodities.find(c => c.srno == selectedId);
+                if (commodity) {
+                    row.querySelector('.hsn-code').value = commodity.HSN_code;
+                    row.querySelector('.uom').value = commodity.UOM;
+                    row.querySelector('.unit-price').value = commodity.Rate;
+                    row.querySelector('.tax-percentage').value = commodity.GST_Rate + '%';
+                    
+                    const qtyInput = row.querySelector('.quantity');
+                    if (qtyInput.value) {
+                        calculateItem(itemId);
+                    }
+                }
+            }
+        }
+
+        // Calculate item values
+        function calculateItem(itemId) {
+            const row = document.getElementById(`item-${itemId}`);
+            const qty = parseFloat(row.querySelector('.quantity').value) || 0;
+            const unitPrice = parseFloat(row.querySelector('.unit-price').value) || 0;
+            const taxPercentage = parseFloat(row.querySelector('.tax-percentage').value) || 0;
+            
+            const assValue = qty * unitPrice;
+            const taxAmount = (assValue * taxPercentage) / 100;
+            
+            row.querySelector('.ass-value').value = assValue.toFixed(0);
+            row.querySelector('.tax-amount').value = taxAmount.toFixed(0);
+            
+            calculateTotals();
+        }
+
+        // Calculate totals
+        function calculateTotals() {
+            let totalQty = 0;
+            let totalAssValue = 0;
+            let totalTaxAmount = 0;
+            
+            document.querySelectorAll('.item-row').forEach(row => {
+                const qtyInput = row.querySelector('.quantity');
+                const assInput = row.querySelector('.ass-value');
+                const taxInput = row.querySelector('.tax-amount');
+                
+                if (qtyInput && assInput && taxInput) {
+                    totalQty += parseFloat(qtyInput.value) || 0;
+                    totalAssValue += parseFloat(assInput.value) || 0;
+                    totalTaxAmount += parseFloat(taxInput.value) || 0;
+                }
+            });
+            
+            const grandTotal = totalAssValue + totalTaxAmount;
+            
+            document.getElementById('total-qty').textContent = totalQty;
+            document.getElementById('total-ass-value').textContent = '₹ ' + totalAssValue.toFixed(0);
+            document.getElementById('total-tax-amount').textContent = '₹ ' + totalTaxAmount.toFixed(0);
+            document.getElementById('grand-total').textContent = '₹ ' + grandTotal.toFixed(0);
+        }
+
+        // Remove item
+        function removeItem(itemId) {
+            const row = document.getElementById(`item-${itemId}`);
+            if (row) {
+                row.remove();
+                calculateTotals();
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('challan-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const consigneeSelect = document.getElementById('consignee-select');
+            if (!consigneeSelect.value) {
+                showAlert('Please select a consignee', 'error');
+                return;
+            }
+            
+            const consigneeData = JSON.parse(consigneeSelect.value);
+            const items = [];
+            
+            document.querySelectorAll('.item-row').forEach(row => {
+                const commoditySelect = row.querySelector('.commodity-select');
+                const qtyInput = row.querySelector('.quantity');
+                const hsnInput = row.querySelector('.hsn-code');
+                const uomInput = row.querySelector('.uom');
+                const unitPriceInput = row.querySelector('.unit-price');
+                const assValueInput = row.querySelector('.ass-value');
+                const taxPercentageInput = row.querySelector('.tax-percentage');
+                const taxAmountInput = row.querySelector('.tax-amount');
+                
+                if (commoditySelect && commoditySelect.value && qtyInput && qtyInput.value) {
+                    items.push({
+                        description: commoditySelect.options[commoditySelect.selectedIndex].text,
+                        hsn_code: hsnInput ? hsnInput.value : '',
+                        uom: uomInput ? uomInput.value : '',
+                        quantity: parseInt(qtyInput.value) || 0,
+                        unit_price: parseFloat(unitPriceInput ? unitPriceInput.value : 0),
+                        ass_value: parseFloat(assValueInput ? assValueInput.value : 0),
+                        tax_percentage: parseInt(taxPercentageInput ? taxPercentageInput.value : 0),
+                        tax_amount: parseFloat(taxAmountInput ? taxAmountInput.value : 0)
+                    });
+                }
+            });
+            
+            if (items.length === 0) {
+                showAlert('Please add at least one item', 'error');
+                return;
+            }
+            
+            const challanData = {
+                challan_date: document.getElementById('challan-date').value,
+                transport_mode: document.getElementById('transport-mode').value,
+                vehicle_number: document.getElementById('vehicle-number').value,
+                transport_name: document.getElementById('transport-name').value,
+                consignee_name: consigneeData.name,
+                consignee_location: consigneeData.location,
+                gstin: document.getElementById('gstin').value,
+                items: items
+            };
+            
+            try {
+                const editId = document.getElementById('edit-challan-id').value;
+                let response;
+                
+                if (editMode && editId) {
+                    response = await fetch(`${API_URL}/api/delivery-challan/${editId}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(challanData)
+                    });
+                } else {
+                    response = await fetch(`${API_URL}/api/delivery-challan`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(challanData)
+                    });
+                }
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    if (editMode) {
+                        showAlert('Challan updated successfully!', 'success');
+                    } else {
+                        showAlert(`Challan created successfully! Challan No: ${result.challan_no}`, 'success');
+                        window.open(`${API_URL}/api/download-challan/${result.id}`, '_blank');
+                    }
+                    
+                    resetForm();
+                    if (!editMode) {
+                        await loadNextChallanNumber();
+                    }
+                } else {
+                    showAlert('Error saving challan: ' + result.detail, 'error');
+                }
+            } catch (error) {
+                showAlert('Error saving challan: ' + error.message, 'error');
+            }
+        });
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('challan-form').reset();
+            document.getElementById('items-container').innerHTML = '';
+            document.getElementById('edit-challan-id').value = '';
+            document.getElementById('save-btn').textContent = '💾 Save Challan';
+            itemCounter = 0;
+            editMode = false;
+            setTodayDate();
+            addItem();
+            calculateTotals();
+        }
+
+        // Edit challan
+        async function editChallan(challanId) {
+            try {
+                const response = await fetch(`${API_URL}/api/delivery-challan/${challanId}`);
+                const challan = await response.json();
+                
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                document.querySelector('.tab').classList.add('active');
+                document.getElementById('create-tab').classList.add('active');
+                
+                editMode = true;
+                document.getElementById('edit-challan-id').value = challanId;
+                document.getElementById('save-btn').textContent = '✏️ Update Challan';
+                
+                document.getElementById('challan-no').value = challan.challan_no;
+                document.getElementById('challan-date').value = challan.challan_date;
+                document.getElementById('transport-mode').value = challan.transport_mode;
+                document.getElementById('vehicle-number').value = challan.vehicle_number;
+                document.getElementById('transport-name').value = challan.transport_name;
+                document.getElementById('gstin').value = challan.gstin;
+                
+                const consigneeSelect = document.getElementById('consignee-select');
+                for (let option of consigneeSelect.options) {
+                    if (option.value) {
+                        const data = JSON.parse(option.value);
+                        if (data.name === challan.consignee_name && data.location === challan.consignee_location) {
+                            consigneeSelect.value = option.value;
+                            break;
+                        }
+                    }
+                }
+                
+                document.getElementById('items-container').innerHTML = '';
+                itemCounter = 0;
+                
+                challan.items.forEach(item => {
+                    addItem();
+                    const row = document.getElementById(`item-${itemCounter}`);
+                    
+                    const commoditySelect = row.querySelector('.commodity-select');
+                    const commodity = commodities.find(c => c.Commidity === item.description);
+                    if (commodity) {
+                        commoditySelect.value = commodity.srno;
+                        selectCommodity(itemCounter);
+                    }
+                    
+                    row.querySelector('.quantity').value = item.quantity;
+                    calculateItem(itemCounter);
+                });
+                
+                showAlert('Editing challan - Make your changes and click Update', 'success');
+                
+            } catch (error) {
+                showAlert('Error loading challan: ' + error.message, 'error');
+            }
+        }
+
+        // Load challans
+        async function loadChallans() {
+            try {
+                const response = await fetch(`${API_URL}/api/delivery-challans`);
+                const challans = await response.json();
+                
+                const container = document.getElementById('challans-list');
+                container.innerHTML = '';
+                
+                if (challans.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📋</div>
+                            <div class="empty-state-text">No challans found. Create your first challan!</div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                challans.forEach(challan => {
+                    const card = document.createElement('div');
+                    card.className = 'challan-card';
+                    card.innerHTML = `
+                        <div class="challan-header">
+                            <span class="challan-no">${challan.challan_no}</span>
+                            <span class="challan-date">${new Date(challan.challan_date).toLocaleDateString('en-IN')}</span>
+                        </div>
+                        <div class="challan-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Consignee</span>
+                                ${challan.consignee_name}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location</span>
+                                ${challan.consignee_location}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Transport</span>
+                                ${challan.transport_name}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Vehicle</span>
+                                ${challan.vehicle_number}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Qty</span>
+                                ${challan.total_quantity} units
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Value</span>
+                                ₹${parseFloat(challan.total_ass_value).toLocaleString('en-IN')}
+                            </div>
+                        </div>
+                        <div class="challan-actions">
+                            <button class="btn btn-warning" onclick="editChallan(${challan.id})">
+                                ✏️ Edit
+                            </button>
+                            <button class="btn btn-primary" onclick="downloadChallan(${challan.id})">
+                                📥 Download PDF
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                showAlert('Error loading challans: ' + error.message, 'error');
+            }
+        }
+
+        // Download challan
+        function downloadChallan(challanId) {
+            window.open(`${API_URL}/api/download-challan/${challanId}`, '_blank');
+        }
+
+        // Handle consignee form submission
+        document.getElementById('consignee-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const consigneeData = {
+                name: document.getElementById('new-consignee-name').value,
+                location: document.getElementById('new-consignee-location').value,
+                gstin: document.getElementById('new-consignee-gstin').value || null
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/api/consignees`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(consigneeData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showAlert('Consignee added successfully!', 'success');
+                    document.getElementById('consignee-form').reset();
+                    await loadConsignees();
+                    loadConsigneesList();
+                } else {
+                    showAlert('Error adding consignee: ' + result.detail, 'error');
+                }
+            } catch (error) {
+                showAlert('Error adding consignee: ' + error.message, 'error');
+            }
+        });
+
+        // Load consignees list
+        async function loadConsigneesList() {
+            try {
+                const response = await fetch(`${API_URL}/api/consignees`);
+                const consignees = await response.json();
+                
+                const container = document.getElementById('consignees-list');
+                container.innerHTML = '<h3 style="margin-top: 2rem; margin-bottom: 1.25rem; font-size: 1.25rem; font-weight: 600;">All Consignees</h3>';
+                
+                if (consignees.length === 0) {
+                    container.innerHTML += `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">👥</div>
+                            <div class="empty-state-text">No consignees found. Add your first consignee above!</div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                consignees.forEach(consignee => {
+                    const card = document.createElement('div');
+                    card.className = 'challan-card';
+                    card.innerHTML = `
+                        <div class="challan-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Name</span>
+                                ${consignee.name}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Location</span>
+                                ${consignee.location}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">GSTIN</span>
+                                ${consignee.gstin || 'Not provided'}
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                showAlert('Error loading consignees: ' + error.message, 'error');
+            }
+        }
+
+        // Show alert
+        function showAlert(message, type) {
+            const container = document.getElementById('alert-container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            const icon = type === 'success' ? '✓' : '⚠';
+            alert.innerHTML = `<span style="font-size: 1.25rem;">${icon}</span><span>${message}</span>`;
+            container.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => alert.remove(), 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
